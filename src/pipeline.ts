@@ -13,9 +13,11 @@ import { runIngest } from "./ingest/index.js";
 import type { FactRecord } from "./ingest/types.js";
 import { isMain } from "./util/isMain.js";
 
-export async function runPipeline(limit = 10): Promise<void> {
-  // 1) Ingest fresh facts
-  await runIngest();
+export async function runPipeline(limit = 10, opts: { ingest?: boolean } = {}): Promise<void> {
+  // 1) Ingest fresh facts (skippable — the dashboard's 「尋找」 button ingests separately)
+  if (opts.ingest !== false) {
+    await runIngest();
+  }
 
   // 2) Pick undrafted fact records
   const facts = await query<FactRecord>(
@@ -73,7 +75,8 @@ export async function runPipeline(limit = 10): Promise<void> {
 if (isMain(import.meta.url)) {
   const limitIdx = process.argv.indexOf("--limit");
   const limit = limitIdx > -1 ? Number(process.argv[limitIdx + 1]) || 10 : 10;
-  runPipeline(limit)
+  const noIngest = process.argv.includes("--no-ingest");
+  runPipeline(limit, { ingest: !noIngest })
     .then(async () => {
       await closeBrowser();
       await closePool();

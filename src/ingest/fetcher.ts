@@ -1,6 +1,7 @@
 import Parser from "rss-parser";
 import { env } from "../config/env.js";
 import type { ApiSource, RssSource, Source } from "../config/sources.js";
+import { fetchIgBusinessDiscovery } from "./igDiscovery.js";
 import type { RawItem } from "./types.js";
 
 const rss = new Parser({ timeout: 20_000 });
@@ -8,6 +9,7 @@ const rss = new Parser({ timeout: 20_000 });
 /** Fetch raw items from one configured source. Errors are caught by caller. */
 export async function fetchSource(source: Source): Promise<RawItem[]> {
   if (source.kind === "rss") return fetchRss(source);
+  if (source.kind === "ig") return fetchIgBusinessDiscovery(source);
   switch (source.adapter) {
     case "newsapi":
       return fetchNewsApi(source);

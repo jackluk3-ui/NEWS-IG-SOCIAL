@@ -23,6 +23,14 @@ main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 80px; }
 h1 { font-size: 22px; margin-bottom: 4px; }
 .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
 
+.toolbar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.toolbar button { font-size: 15px; padding: 10px 22px; }
+.toolbar button:disabled { opacity: .45; cursor: not-allowed; }
+
+.flash { padding: 10px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+.flash.ok { background: #1e3325; color: var(--green); }
+.flash.err { background: #3f2020; color: #ff8888; word-break: break-all; }
+
 .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 .tabs a {
   color: var(--muted); text-decoration: none; padding: 6px 14px;

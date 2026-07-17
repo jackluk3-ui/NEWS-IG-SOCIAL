@@ -35,6 +35,16 @@ export interface RssSource {
   enabled: boolean;
 }
 
+export interface IgSource {
+  kind: "ig";
+  /** IG handle WITHOUT the @, e.g. "am730hk" */
+  handle: string;
+  /** Display name for attribution */
+  name: string;
+  category: Category;
+  enabled: boolean;
+}
+
 export interface ApiSource {
   kind: "api";
   name: string;
@@ -49,7 +59,7 @@ export interface ApiSource {
   enabled: boolean;
 }
 
-export type Source = RssSource | ApiSource;
+export type Source = RssSource | ApiSource | IgSource;
 
 /**
  * TODO(you): replace these placeholders with your real licensed feeds.
@@ -57,6 +67,15 @@ export type Source = RssSource | ApiSource;
  * reusable with attribution — verify current terms yourself before going live.
  */
 export const SOURCES: Source[] = [
+  // ── IG 對標帳號（經官方 Business Discovery API 讀取，非爬取）────────
+  // ⚠️ 需要 .env 已設定 IG_ACCESS_TOKEN + IG_BUSINESS_ACCOUNT_ID。
+  // ⚠️ 只抽取事實作原創寫作依據；帖文出處(permalink)會儲存並顯示。
+  { kind: "ig", handle: "orangenewshk", name: "橙新聞 IG", category: "politics_society_intl", enabled: true },
+  { kind: "ig", handle: "am730hk", name: "am730 IG", category: "politics_society_intl", enabled: true },
+  { kind: "ig", handle: "businessfocus.io", name: "BusinessFocus IG", category: "finance_livelihood", enabled: true },
+  { kind: "ig", handle: "hket_news", name: "香港經濟日報 IG", category: "finance_livelihood", enabled: true },
+  { kind: "ig", handle: "allinmedia_news", name: "AllIn Media IG", category: "trending_deep", enabled: true },
+
   {
     kind: "rss",
     // Example: HK Government news (news.gov.hk) — general news feed.
