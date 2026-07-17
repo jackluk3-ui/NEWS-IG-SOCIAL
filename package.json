@@ -1,0 +1,43 @@
+{
+  "name": "news-ig-social",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Automated news → Instagram content pipeline (HK/Macau, Traditional Chinese)",
+  "type": "module",
+  "workspaces": [
+    "dashboard"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "migrate": "tsx src/db/migrate.ts",
+    "ingest": "tsx src/ingest/index.ts",
+    "generate": "tsx src/generate/run.ts",
+    "image": "tsx src/image/run.ts",
+    "pipeline": "tsx src/pipeline.ts",
+    "publish:once": "tsx src/publish/index.ts --once",
+    "publish:worker": "tsx src/publish/index.ts",
+    "cron": "tsx src/cron.ts",
+    "typecheck": "tsc --noEmit",
+    "dashboard:dev": "npm run dev --workspace dashboard",
+    "dashboard:build": "npm run build --workspace dashboard",
+    "dashboard:start": "npm run start --workspace dashboard"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.112.1",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "pg": "^8.13.1",
+    "puppeteer": "^25.3.0",
+    "rss-parser": "^3.13.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/node-cron": "^3.0.11",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
