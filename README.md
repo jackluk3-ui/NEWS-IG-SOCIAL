@@ -74,6 +74,23 @@ is yours.
 
 ## 2. Setup
 
+### 🧙 Easiest: the guided setup wizard (Cantonese, step-by-step)
+
+```bash
+npm install
+npm run setup
+```
+
+The wizard walks you through everything in plain language: where to click on
+Supabase / platform.claude.com / developers.facebook.com, what to copy, and
+where to paste it. It then automates the technical parts for you —
+exchanging the short-lived Meta token for a long-lived one, auto-discovering
+your `FB_PAGE_ID` and `IG_BUSINESS_ACCOUNT_ID`, testing every connection
+(DB / Claude / Business Discovery), creating the tables, and writing `.env`.
+Every step can be skipped with Enter and re-run later.
+
+### Manual alternative
+
 ```bash
 # 1) install (installs backend + dashboard via npm workspaces)
 npm install

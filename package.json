@@ -11,6 +11,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "setup": "tsx src/setup/wizard.ts",
     "migrate": "tsx src/db/migrate.ts",
     "ingest": "tsx src/ingest/index.ts",
     "generate": "tsx src/generate/run.ts",
